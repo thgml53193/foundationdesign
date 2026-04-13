@@ -88,7 +88,7 @@ $(function () {
   $(window).on("scroll", function () {
     let scrollBottom = $(this).scrollTop() + $(this).height();
 
-    let con01pos = $(".con01 > ul").offset().top + 200;
+    let con01pos = $(".con01 > ul").offset().top + 150;
 
     if (scrollBottom >= con01pos && !sc) {
       sc = true; // 중복 실행 방지
@@ -140,11 +140,13 @@ $(function () {
   $(window).on("scroll", function () {
     let scrollBottom = $(this).scrollTop() + $(this).height();
 
-    $(".con04 h3,.con04 p,.con01 h3,.con01 p, .con04 button").each(function () {
-      if (scrollBottom > $(this).offset().top) {
-        $(this).addClass("active");
-      }
-    });
+    $(".con01 h3,.con01 p,.con01 ul,.con04 h3,.con04 p,.con04 button").each(
+      function () {
+        if (scrollBottom > $(this).offset().top + 50) {
+          $(this).addClass("active");
+        }
+      },
+    );
   });
   // con04 카드 뒤집기
   $(".wrap").on("mouseenter", function () {

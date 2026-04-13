@@ -269,8 +269,11 @@ header .user li:nth-child(3) a {
 .con01 > h3,
 .con01 > p {
   opacity: 0;
-  transition: all 1.2s cubic-bezier(0.25, 1, 0.5, 1);
-  transform: translateY(100px);
+  transition: all 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+  transform: translateY(40px);
+}
+.con01 > p {
+  transition-delay: 0.2s;
 }
 .con01 > h3.active {
   opacity: 1;
@@ -279,7 +282,6 @@ header .user li:nth-child(3) a {
 .con01 > p.active {
   opacity: 1;
   transform: translateY(0);
-  transition-delay: 0.4s;
 }
 /*  */
 .con01 ul {
@@ -290,9 +292,22 @@ header .user li:nth-child(3) a {
 .con01 ul li {
   flex: 1;
   width: calc(100% / 3);
-  /* height: 400px; */
   aspect-ratio: 1 / 1;
   color: #fff;
+  opacity: 0;
+  transition: opacity 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+}
+.con01 ul.active li {
+  opacity: 1;
+}
+.con01 ul.active li:nth-child(1) {
+  transition-delay: 0.1s;
+}
+.con01 ul.active li:nth-child(2) {
+  transition-delay: 0.3s;
+}
+.con01 ul.active li:nth-child(3) {
+  transition-delay: 0.5s;
 }
 .con01 .left {
   background-color: #ffb07c;
@@ -402,16 +417,11 @@ header .user li:nth-child(3) a {
 }
 .con02 > div .txt_area h4 {
   font-size: 3rem;
-  /* font-family: quiche-sans, sans-serif; */
+  font-family: quiche-sans, sans-serif;
   font-weight: 600;
   word-break: keep-all;
   color: #f38b5e;
 }
-/* .con02 .home .txt_area h4 {
-  font-size: 4rem;
-  line-height: 1.5;
-  color: #f38b5e;
-} */
 .con02 > div .txt_area p {
   font-size: 1.3rem;
   margin-top: 2rem;
@@ -457,7 +467,7 @@ header .user li:nth-child(3) a {
   transform: translateX(0); /* 제자리 */
 }
 .con02 .txt_area {
-  transition-delay: 0.3s;
+  transition-delay: 0.2s;
 }
 /* con03 중간 배너*/
 .con03 {
@@ -536,8 +546,11 @@ header .user li:nth-child(3) a {
 .con04 h3,
 .con04 p {
   opacity: 0;
-  transition: all 1.2s cubic-bezier(0.25, 1, 0.5, 1);
-  transform: translateY(100px);
+  transition: all 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+  transform: translateY(40px);
+}
+.con04 p {
+  transition-delay: 0.2s;
 }
 .con04 h3.active {
   opacity: 1;
@@ -546,7 +559,6 @@ header .user li:nth-child(3) a {
 .con04 p.active {
   opacity: 1;
   transform: translateY(0);
-  transition-delay: 0.3s;
 }
 /* con04 카드 뒤집기 */
 .card_wrap {
@@ -704,38 +716,56 @@ header .user li:nth-child(3) a {
   border: none;
   background-color: #fd5e14;
   color: #fff;
+  z-index: 1;
   opacity: 0;
+  transform: translateY(40px);
+  transition: all 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+  position: relative;
+  transition-delay: 0.4s;
 }
-.con04 button a {
-  display: inline-block;
-  width: 100%;
-  padding: 0.8rem 0;
-  font-size: 1.2rem;
-  font-weight: bold;
-  letter-spacing: -1px;
-}
-
 .con04 button.active {
   opacity: 1;
-  transition-delay: 1s;
-  animation: pulse 2s ease-in-out infinite;
+  transform: translateY(0);
+}
+.con04 button::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background-color: #fd5e14;
+  z-index: -1;
+  opacity: 0;
+}
+
+.con04 button.active::after {
+  animation: ripple 2s ease-out 0.8s infinite;
+}
+@keyframes ripple {
+  0% {
+    transform: scale(1);
+    opacity: 0.5;
+  }
+  100% {
+    transform: scale(1.4); /* 버튼보다 더 크게 퍼짐 */
+    opacity: 0; /* 커지면서 스르륵 사라짐 */
+  }
 }
 .con04 button:hover {
   animation-play-state: paused; /* 호버하면 두근거림 멈춤 (선택사항) */
 }
-@keyframes pulse {
-  0% {
-    transform: scale(1);
-    /* box-shadow: 0 0 0 0 rgba(243, 139, 94, 0.7); */
-  }
-  50% {
-    transform: scale(1.08);
-    /* box-shadow: 0 0 0 20px rgba(243, 139, 94, 0); */
-  } /* 1.08배 정도 살짝 커짐 */
-  100% {
-    transform: scale(1);
-    /* box-shadow: 0 0 0 0 rgba(243, 139, 94, 0); */
-  }
+.con04 button a {
+  display: inline-block;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.2rem;
+  font-weight: bold;
+  letter-spacing: -1px;
 }
 
 /* con05 중간 배너 */
@@ -915,7 +945,7 @@ footer {
   }
   /* .con01 .txt_wrap */
   .con01 .txt_wrap {
-    padding: 0 10px;
+    padding: 0 20px;
   }
   .con01 .txt_wrap h4 {
     display: none;
@@ -1167,6 +1197,25 @@ footer {
   .con02 > div .txt_area {
     width: 100%;
   }
+  .con02 .water .img_area {
+    transform: translate(0, 40px);
+  }
+  .con02 .water .txt_area {
+    transform: translate(0, 40px);
+  }
+  .con02 .home .txt_area {
+    transform: translate(0, 40px);
+  }
+  .con02 .home .img_area {
+    transform: translate(0, 40px);
+  }
+  .con02 .water.active .img_area,
+  .con02 .water.active .txt_area,
+  .con02 .home.active .img_area,
+  .con02 .home.active .txt_area {
+    transform: translate(0, 0);
+    opacity: 1;
+  }
   .con02 > div .txt_area h4 {
     font-size: 2rem;
   }
@@ -1200,7 +1249,6 @@ footer {
   }
   .wrap {
     width: 100%;
-    perspective: 800px; /*원근감 숫자가 클수록 멀리가 보임*/
     margin-bottom: 2rem;
   }
   .wrap:last-child {

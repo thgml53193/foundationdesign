@@ -107,7 +107,7 @@ header .user li:nth-child(2) a,
 header .user li:nth-child(3) a {
   display: inline-block;
   width: 100%;
-  padding: 0.9rem 0;
+  padding: 15px 0;
 }
 
 /* visual */
@@ -179,7 +179,7 @@ header .user li:nth-child(3) a {
   letter-spacing: -0.05em;
 }
 #visual .visual_txt p {
-  margin: 1rem 0 2rem;
+  margin: 16px 0 32px;
   font-size: 1.1rem;
 }
 #visual .visual_txt button {
@@ -189,7 +189,7 @@ header .user li:nth-child(3) a {
   border: none;
   background-color: #f76d32;
   color: #fff;
-  padding: 1.2rem 0;
+  padding: 20px 0;
   font-size: 1.1rem;
   font-weight: bold;
   transition: 0.3s;
@@ -264,7 +264,7 @@ header .user li:nth-child(3) a {
   color: #444;
   letter-spacing: -0.03em;
   word-break: keep-all;
-  margin-top: 1rem;
+  margin-top: 16px;
 }
 .con01 > h3,
 .con01 > p {
@@ -349,7 +349,7 @@ header .user li:nth-child(3) a {
 }
 .con01 .txt_wrap p {
   width: 100%;
-  margin: 2.5rem 0;
+  margin: 40px 0;
 }
 .con01 li:nth-child(2) .txt_wrap h4 {
   text-align: center;
@@ -382,7 +382,7 @@ header .user li:nth-child(3) a {
 .con01 .txt_wrap button a {
   display: inline-block;
   width: 100%;
-  padding: 0.8rem 0;
+  padding: 13px 0;
   font-size: 0.9rem;
   font-weight: bold;
 }
@@ -424,7 +424,7 @@ header .user li:nth-child(3) a {
 }
 .con02 > div .txt_area p {
   font-size: 1.3rem;
-  margin-top: 2rem;
+  margin-top: 32px;
   line-height: 1.6;
   word-break: keep-all;
 }
@@ -494,12 +494,12 @@ header .user li:nth-child(3) a {
   justify-content: center;
   align-items: center;
   color: #fff;
-  padding: 1.5rem 0;
+  padding: 24px 0;
 }
 .con03 .txt_box p {
   text-align: center;
   font-size: 1.1rem;
-  margin-bottom: 1.5rem;
+  margin-bottom: 24px;
   word-break: keep-all;
 }
 .con03 .txt_box button {
@@ -514,7 +514,7 @@ header .user li:nth-child(3) a {
 .con03 .txt_box button a {
   display: inline-block;
   width: 100%;
-  padding: 0.8rem 0;
+  padding: 13px 0;
   font-size: 0.9rem;
   font-weight: bold;
 }
@@ -541,7 +541,7 @@ header .user li:nth-child(3) a {
   color: #444;
   letter-spacing: -0.03em;
   word-break: keep-all;
-  margin-top: 1rem;
+  margin-top: 16px;
 }
 .con04 h3,
 .con04 p {
@@ -658,7 +658,7 @@ header .user li:nth-child(3) a {
   flex-direction: column;
   justify-content: space-between;
   color: #917b6f;
-  padding: 1.5rem;
+  padding: 24px;
 }
 /* back txt */
 
@@ -792,7 +792,7 @@ header .user li:nth-child(3) a {
   font-weight: bold;
 }
 .con05 .txt_box h4 {
-  margin: 0.5rem 0 1rem;
+  margin: 8px 0 16px;
   font-size: 2.2rem;
   word-break: keep-all;
 }
@@ -808,7 +808,7 @@ header .user li:nth-child(3) a {
 .con05 .txt_box button a {
   display: inline-block;
   width: 100%;
-  padding: 0.8rem 0;
+  padding: 13px 0;
   font-size: 0.9rem;
   font-weight: bold;
 }
@@ -845,10 +845,10 @@ footer {
   font-style: normal;
 }
 .footer_inner .tel {
-  margin-top: 1.5rem;
+  margin-top: 24px;
 }
 .footer_inner .tel span {
-  margin-right: 0.5rem;
+  margin-right: 8px;
 }
 .footer_inner .tel span:last-child {
   margin-right: 0;
@@ -860,7 +860,7 @@ footer {
 .footer_inner .support p:nth-child(2) {
   font-size: 1.2rem;
   font-weight: bold;
-  margin: 1rem 0 0.5rem;
+  margin: 16px 0 8px;
   color: #f38b5e;
 }
 /* footer link */
@@ -915,7 +915,7 @@ footer {
     width: 120px;
   }
   header .user li:nth-child(3) a {
-    padding: 0.8rem 0;
+    padding: 13px 0;
   }
   /* visual */
   /* visual txt */
@@ -923,12 +923,12 @@ footer {
     font-size: 2rem;
   }
   #visual .visual_txt p {
-    margin: 1rem 0;
+    margin: 16px 0;
     font-size: 1rem;
   }
   #visual .visual_txt button {
     width: 140px;
-    padding: 1rem 0;
+    padding: 16px 0;
     font-size: 1rem;
   }
 
@@ -951,7 +951,7 @@ footer {
     display: none;
   }
   .con01 .txt_wrap p {
-    margin: 2rem 0;
+    margin: 32px 0;
   }
   .con01 .txt_wrap span {
     font-size: 2.8rem;
@@ -983,7 +983,7 @@ footer {
   }
   .con02 > div .txt_area p {
     font-size: 1rem;
-    margin-top: 1.5rem;
+    margin-top: 24px;
   }
   /* con04 */
   .con04 {
@@ -1007,7 +1007,7 @@ footer {
   }
   /* back */
   .card .back {
-    padding: 1.2rem;
+    padding: 20px;
   }
   /* back txt */
 
@@ -1029,7 +1029,7 @@ footer {
   }
   .con05 .txt_box h4 {
     font-size: 2rem;
-    margin: 0.5rem 0 1rem;
+    margin: 8px 0 16px;
   }
   .con05 .txt_box button {
     width: 180px;
@@ -1052,14 +1052,14 @@ footer {
   }
   /* footer info */
   .footer_inner .info p:first-child {
-    margin-top: 1.5rem;
+    margin-top: 24px;
   }
   .footer_inner .tel {
-    margin-top: 1.5rem;
+    margin-top: 24px;
   }
   /* footer support */
   .footer_inner .support {
-    margin-top: 2rem;
+    margin-top: 32px;
   }
   /* footer link */
   .footer_inner .link {
@@ -1099,7 +1099,7 @@ footer {
   }
   header .user li:nth-child(3) a {
     font-size: 0.9rem;
-    padding: 0.7rem 0;
+    padding: 11px 0;
   }
   /* visual */
   /* visual txt */
@@ -1113,15 +1113,13 @@ footer {
     font-size: 1.8rem;
   }
   #visual .visual_txt p {
-    /* margin: 1rem 0;
-    font-size: 0.9rem; */
     display: none;
   }
   #visual .visual_txt button {
     width: 120px;
-    padding: 0.9rem 0;
+    padding: 15px 0;
     font-size: 0.9rem;
-    margin-top: 4rem;
+    margin-top: 64px;
   }
   #visual .visual_navi {
     gap: 1rem;
@@ -1146,7 +1144,7 @@ footer {
   .con01 ul li {
     width: 100%;
     max-width: 380px;
-    margin: 0 auto 2rem;
+    margin: 0 auto 32px;
     border-radius: 1.5rem;
   }
   .con01 .left {
@@ -1178,7 +1176,7 @@ footer {
     text-align: center;
   }
   .con01 .txt_wrap p {
-    margin: 1.8rem 0;
+    margin: 29px 0;
   }
   .con01 .txt_wrap span {
     font-size: 2.4rem;
@@ -1225,11 +1223,11 @@ footer {
   /* 플렉스 풀기 */
   /* con03 중간 배너*/
   .con03 .txt_box {
-    padding: 1.2rem 0;
+    padding: 20px 0;
   }
   .con03 .txt_box p {
     font-size: 0.9rem;
-    margin-bottom: 1.2rem;
+    margin-bottom: 20px;
   }
   .con03 .txt_box button {
     width: 100px;
@@ -1249,7 +1247,7 @@ footer {
   }
   .wrap {
     width: 100%;
-    margin-bottom: 2rem;
+    margin-bottom: 32px;
   }
   .wrap:last-child {
     margin-bottom: 0;
@@ -1260,7 +1258,7 @@ footer {
   /* con04 txt */
   /* back */
   .card .back {
-    padding: 1rem;
+    padding: 16px;
   }
   /* back txt */
   .card .back h5 {

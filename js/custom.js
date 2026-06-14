@@ -140,13 +140,13 @@ $(function () {
   $(window).on("scroll", function () {
     let scrollBottom = $(this).scrollTop() + $(this).height();
 
-    $(".con01 h3,.con01 p,.con01 ul,.con04 h3,.con04 p,.con04 button").each(
-      function () {
-        if (scrollBottom > $(this).offset().top + 50) {
-          $(this).addClass("active");
-        }
-      },
-    );
+    $(
+      ".con01 h3,.con01 p,.con01 ul,.con04 h3,.con04 p,.con04 .main-donation",
+    ).each(function () {
+      if (scrollBottom > $(this).offset().top + 50) {
+        $(this).addClass("active");
+      }
+    });
   });
   // con04 카드 뒤집기
   $(".wrap").on("mouseenter", function () {

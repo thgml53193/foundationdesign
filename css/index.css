@@ -1,4 +1,5 @@
 @font-face {
+  font-family: "Pretendard";
   src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-Regular.woff2")
     format("woff2");
 }
@@ -22,13 +23,21 @@ img {
 
   object-fit: cover;
 }
+:root {
+  --point-color: #f38b5e;
+  --hover-color: #fd5e14;
+  --text: #222;
+  --trans-fast: 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+  --trans-slow: 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+}
 body {
-  color: #222;
+  color: var(--text);
   font-family: "Pretendard";
   font-weight: 400;
   font-display: swap;
   overflow-x: hidden;
 }
+
 /* header */
 header {
   width: 100%;
@@ -38,7 +47,7 @@ header {
 }
 header.on {
   background-color: #fff;
-  color: #222;
+  color: var(--text);
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
 }
 .header_inner {
@@ -76,13 +85,13 @@ header nav ul {
   display: flex;
   gap: 2.5rem;
 }
-header nav ul li {
-  /* border: 1px solid red; */
-}
 header .user {
   display: flex;
   align-items: center;
   gap: 0.5rem;
+}
+header .user li {
+  transition: var(--trans-fast);
 }
 header .user img {
   width: 50px;
@@ -90,15 +99,14 @@ header .user img {
 }
 header .user li:nth-child(2) {
   width: 140px;
-  border: 1px solid #f38b5e;
   border-radius: 2rem;
-  color: #f38b5e;
+  color: var(--point-color);
   text-align: center;
   background-color: #fff;
 }
 header .user li:nth-child(3) {
   width: 140px;
-  background-color: #f38b5e;
+  background-color: var(--point-color);
   border-radius: 2rem;
   text-align: center;
   color: #fff;
@@ -113,13 +121,14 @@ header .user li:nth-child(3) a {
 /* visual */
 #visual {
   width: 100%;
-  height: 100%;
+  min-height: 100svh;
+  min-height: 100vh;
   position: relative;
 }
 #visual .bg {
   position: relative;
   width: 100%;
-  height: 100vh;
+  height: 100%;
 }
 #visual .bg li {
   width: 100%;
@@ -132,15 +141,6 @@ header .user li:nth-child(3) a {
   background-position: center;
   display: none;
 }
-/* #visual .bg li::after {
-  content: "";
-  position: absolute;
-  left: 0; top: 0;
-  width: 100%; height: 100%;
-  background: linear-gradient(to top, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0) 60%);
-  z-index: 1; /* 텍스트보다 아래, 배경 이미지보다 위 
-} */
-/* 위쪽으로, 그라데이션이 시작되는 지점의 색깔과 투명도, 시작위치, 끝색상:투명, 끝위치 */
 #visual .bg li:nth-child(1) {
   background-image:
     linear-gradient(to top, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0) 60%),
@@ -170,7 +170,6 @@ header .user li:nth-child(3) a {
   top: 50%;
   transform: translateY(-50%);
   color: #fff;
-  /* border: 1px solid red; */
   word-break: keep-all;
 }
 #visual .visual_txt h2 {
@@ -182,20 +181,17 @@ header .user li:nth-child(3) a {
   margin: 16px 0 32px;
   font-size: 1.1rem;
 }
-#visual .visual_txt button {
-  display: inline-block;
+#visual .visual_txt .more {
+  display: block;
   width: 160px;
-  border-radius: 2rem;
-  border: none;
-  background-color: #f76d32;
-  color: #fff;
+  background-color: var(--point-color);
   padding: 20px 0;
+  border-radius: 2rem;
+  color: #fff;
   font-size: 1.1rem;
   font-weight: bold;
-  transition: 0.3s;
-}
-#visual .visual_txt button:hover {
-  background-color: #fd5e14;
+  text-align: center;
+  transition: var(--trans-fast);
 }
 
 /* 컨트롤 */
@@ -226,17 +222,11 @@ header .user li:nth-child(3) a {
   line-height: 1; /* 폰트 기본 상하 여백 제거 */
 }
 #visual .play_bar {
-  position: relative;
   width: 20px;
   height: 20px;
   display: flex;
   align-items: center;
   justify-content: center;
-  /* border: 1px solid red; */
-}
-#visual .play_bar i {
-  position: absolute;
-  /* display: none; */
 }
 #visual .play_bar .play {
   display: none;
@@ -255,7 +245,7 @@ header .user li:nth-child(3) a {
   font-size: 5rem;
   font-family: quiche-sans, sans-serif;
   font-weight: 600;
-  color: #f38b5e;
+  color: var(--point-color);
   line-height: 1;
 }
 .con01 > p {
@@ -269,7 +259,7 @@ header .user li:nth-child(3) a {
 .con01 > h3,
 .con01 > p {
   opacity: 0;
-  transition: all 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+  transition: var(--trans-slow);
   transform: translateY(40px);
 }
 .con01 > p {
@@ -283,7 +273,6 @@ header .user li:nth-child(3) a {
   opacity: 1;
   transform: translateY(0);
 }
-/*  */
 .con01 ul {
   width: 100%;
   display: flex;
@@ -295,7 +284,7 @@ header .user li:nth-child(3) a {
   aspect-ratio: 1 / 1;
   color: #fff;
   opacity: 0;
-  transition: opacity 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+  transition: var(--trans-slow);
 }
 .con01 ul.active li {
   opacity: 1;
@@ -311,16 +300,14 @@ header .user li:nth-child(3) a {
 }
 .con01 .left {
   background-color: #ffb07c;
-  /* background: linear-gradient(135deg, #ffb07c 0%, #ff9e67 100%); */
   border-top-right-radius: 50%;
 }
 .con01 .center {
   background-color: #fff4e5;
-  color: #f38b5e;
+  color: var(--point-color);
 }
 .con01 .right {
   background-color: #917b6f;
-  /* background: linear-gradient(135deg, #a68b7c 0%, #8e7466 100%); */
   border-radius: 50% 0 0 50%;
 }
 /* .con01 .txt_wrap */
@@ -369,28 +356,23 @@ header .user li:nth-child(3) a {
   font-weight: bold;
   font-family: "Montserrat", sans-serif;
 }
-.con01 .txt_wrap button {
-  display: inline-block;
+.con01 .txt_wrap .donation {
+  display: block;
   width: 130px;
+  background-color: #fff;
+  padding: 12px 0;
   border-radius: 2rem;
-  border: none;
-  color: #f38b5e;
-}
-.con01 li:nth-child(2) .txt_wrap button {
-  border: 1px solid #f38b5e;
-}
-.con01 .txt_wrap button a {
-  display: inline-block;
-  width: 100%;
-  padding: 13px 0;
+  color: var(--point-color);
   font-size: 0.9rem;
   font-weight: bold;
+  text-align: center;
+  transition: var(--trans-fast);
 }
 /* con02 */
 .con02 {
   width: 100%;
   max-width: 1200px;
-  margin: 120px auto;
+  margin: 90px auto;
 }
 .con02 > div {
   display: flex;
@@ -420,7 +402,7 @@ header .user li:nth-child(3) a {
   font-family: quiche-sans, sans-serif;
   font-weight: 600;
   word-break: keep-all;
-  color: #f38b5e;
+  color: var(--point-color);
 }
 .con02 > div .txt_area p {
   font-size: 1.3rem;
@@ -429,14 +411,14 @@ header .user li:nth-child(3) a {
   word-break: keep-all;
 }
 .con02 > div .txt_area p span {
-  color: #f38b5e;
+  color: var(--point-color);
   font-weight: bold;
 }
 .txt_area .btn_more {
   display: inline-block;
   margin-top: 20px;
   font-size: 0.85rem;
-  color: #f38b5e; /* 포인트 컬러 */
+  color: var(--point-color);
   text-decoration: none;
   font-weight: bold;
 }
@@ -445,7 +427,7 @@ header .user li:nth-child(3) a {
 .con02 .img_area,
 .con02 .txt_area {
   opacity: 0;
-  transition: all 1.2s cubic-bezier(0.25, 1, 0.5, 1);
+  transition: var(--trans-slow);
 }
 .con02 .water .img_area {
   transform: translateX(-100px);
@@ -502,37 +484,30 @@ header .user li:nth-child(3) a {
   margin-bottom: 24px;
   word-break: keep-all;
 }
-.con03 .txt_box button {
-  display: inline-block;
-  width: 130px;
+.con03 .txt_box .banner-btn {
+  display: block;
+  width: 150px;
+  background-color: var(--point-color);
+  padding: 15px 0;
   border-radius: 2rem;
-  border: none;
-  background-color: #f38b5e;
   color: #fff;
-  transition: 0.3s;
-}
-.con03 .txt_box button a {
-  display: inline-block;
-  width: 100%;
-  padding: 13px 0;
   font-size: 0.9rem;
   font-weight: bold;
-}
-.con03 .txt_box button:hover {
-  background-color: #fd5e14;
+  text-align: center;
+  transition: var(--trans-fast);
 }
 /* con04 */
 .con04 {
   width: 100%;
   max-width: 1200px;
-  margin: 120px auto;
+  margin: 90px auto;
 }
 .con04 > h3 {
   text-align: center;
   font-size: 5rem;
   font-family: quiche-sans, sans-serif;
   font-weight: 600;
-  color: #f38b5e;
+  color: var(--point-color);
   line-height: 1;
 }
 .con04 > p {
@@ -546,7 +521,7 @@ header .user li:nth-child(3) a {
 .con04 h3,
 .con04 p {
   opacity: 0;
-  transition: all 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+  transition: var(--trans-slow);
   transform: translateY(40px);
 }
 .con04 p {
@@ -577,7 +552,7 @@ header .user li:nth-child(3) a {
   width: 100%;
   height: 500px;
   transform-style: preserve-3d;
-  transition: 1s;
+  transition: var(--trans-slow);
   position: relative;
   cursor: pointer;
 }
@@ -618,7 +593,7 @@ header .user li:nth-child(3) a {
 }
 .card .front span {
   display: inline;
-  background-color: #f38b5e;
+  background-color: var(--point-color);
   font-size: 1.7rem;
 }
 .card .front div {
@@ -629,13 +604,12 @@ header .user li:nth-child(3) a {
   display: flex;
   justify-content: center;
   align-items: center;
-  color: #f38b5e;
+  color: var(--point-color);
   font-size: 1.5rem;
   position: absolute;
   right: 20px;
   bottom: 20px;
 }
-
 .wrap:nth-child(1) .front {
   background:
     linear-gradient(to top, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0) 70%),
@@ -653,7 +627,8 @@ header .user li:nth-child(3) a {
 }
 /* back */
 .card .back {
-  background-color: #fff4e5;
+  background-color: #fff;
+  border: 1px solid #eee;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -661,7 +636,6 @@ header .user li:nth-child(3) a {
   padding: 24px;
 }
 /* back txt */
-
 .card .back h5 {
   font-size: 1.1rem;
 }
@@ -679,13 +653,13 @@ header .user li:nth-child(3) a {
 .card .back .big_num {
   font-size: 6rem;
   font-weight: bold;
-  color: #f38b5e;
+  color: var(--point-color);
   letter-spacing: -5px;
 }
 .card .back .unit {
   font-size: 1.1rem;
   font-weight: bold;
-  color: #f38b5e;
+  color: var(--point-color);
   letter-spacing: -1px;
 }
 .con04 .sub_tit {
@@ -693,7 +667,7 @@ header .user li:nth-child(3) a {
   font-size: 4rem;
   font-family: quiche-sans, sans-serif;
   font-weight: 500;
-  color: #f38b5e;
+  color: var(--point-color);
   margin-top: 70px;
 }
 .con04 .sub_p {
@@ -708,26 +682,30 @@ header .user li:nth-child(3) a {
   justify-content: center;
   margin-top: 60px;
 }
-.con04 button {
-  display: inline-block;
+.con04 .main-donation {
   width: 150px;
   height: 150px;
+  background-color: var(--hover-color);
   border-radius: 50%;
-  border: none;
-  background-color: #fd5e14;
   color: #fff;
   z-index: 1;
   opacity: 0;
   transform: translateY(40px);
-  transition: all 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+  transition: var(--trans-fast);
   position: relative;
+  font-size: 1.2rem;
+  font-weight: bold;
+  letter-spacing: -1px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
   transition-delay: 0.4s;
 }
-.con04 button.active {
+.con04 .main-donation.active {
   opacity: 1;
   transform: translateY(0);
 }
-.con04 button::after {
+.con04 .main-donation::after {
   content: "";
   position: absolute;
   left: 0;
@@ -735,12 +713,12 @@ header .user li:nth-child(3) a {
   width: 100%;
   height: 100%;
   border-radius: 50%;
-  background-color: #fd5e14;
+  background-color: var(--point-color);
   z-index: -1;
   opacity: 0;
 }
 
-.con04 button.active::after {
+.con04 .main-donation.active::after {
   animation: ripple 2s ease-out 0.8s infinite;
 }
 @keyframes ripple {
@@ -752,20 +730,6 @@ header .user li:nth-child(3) a {
     transform: scale(1.4); /* 버튼보다 더 크게 퍼짐 */
     opacity: 0; /* 커지면서 스르륵 사라짐 */
   }
-}
-.con04 button:hover {
-  animation-play-state: paused; /* 호버하면 두근거림 멈춤 (선택사항) */
-}
-.con04 button a {
-  display: inline-block;
-  width: 100%;
-  height: 100%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  font-size: 1.2rem;
-  font-weight: bold;
-  letter-spacing: -1px;
 }
 
 /* con05 중간 배너 */
@@ -783,7 +747,7 @@ header .user li:nth-child(3) a {
 }
 .con05 .txt_box {
   position: absolute;
-  left: 200px;
+  left: 10%;
   top: 50%;
   transform: translateY(-50%);
   color: #fff;
@@ -796,24 +760,17 @@ header .user li:nth-child(3) a {
   font-size: 2.2rem;
   word-break: keep-all;
 }
-.con05 .txt_box button {
-  display: inline-block;
-  width: 200px;
+.con05 .txt_box .banner-btn {
+  display: block;
+  width: 150px;
+  background-color: var(--point-color);
+  padding: 15px 0;
   border-radius: 2rem;
-  border: none;
-  background-color: #f38b5e;
   color: #fff;
-  transition: 0.3s;
-}
-.con05 .txt_box button a {
-  display: inline-block;
-  width: 100%;
-  padding: 13px 0;
   font-size: 0.9rem;
   font-weight: bold;
-}
-.con05 .txt_box button:hover {
-  background-color: #fd5e14;
+  text-align: center;
+  transition: var(--trans-fast);
 }
 /* footer */
 footer {
@@ -861,7 +818,7 @@ footer {
   font-size: 1.2rem;
   font-weight: bold;
   margin: 16px 0 8px;
-  color: #f38b5e;
+  color: var(--point-color);
 }
 /* footer link */
 .footer_inner .link {
@@ -888,7 +845,7 @@ footer {
   height: 40px;
   border-radius: 50%;
   background-color: #fff;
-  color: #f38b5e;
+  color: var(--point-color);
   font-size: 1.2rem;
   display: flex;
   justify-content: center;
@@ -926,7 +883,7 @@ footer {
     margin: 16px 0;
     font-size: 1rem;
   }
-  #visual .visual_txt button {
+  #visual .visual_txt .more {
     width: 140px;
     padding: 16px 0;
     font-size: 1rem;
@@ -1031,10 +988,6 @@ footer {
     font-size: 2rem;
     margin: 8px 0 16px;
   }
-  .con05 .txt_box button {
-    width: 180px;
-  }
-
   /* footer */
   footer {
     width: 100%;
@@ -1115,9 +1068,8 @@ footer {
   #visual .visual_txt p {
     display: none;
   }
-  #visual .visual_txt button {
+  #visual .visual_txt .more {
     width: 120px;
-    padding: 15px 0;
     font-size: 0.9rem;
     margin-top: 64px;
   }
@@ -1229,9 +1181,8 @@ footer {
     font-size: 0.9rem;
     margin-bottom: 20px;
   }
-  .con03 .txt_box button {
+  .con03 .txt_box .banner-btn {
     width: 100px;
-    border-radius: 2rem;
   }
   /* con04 */
   .con04 {
@@ -1264,6 +1215,9 @@ footer {
   .card .back h5 {
     font-size: 1rem;
   }
+  .card .back p {
+    height: auto;
+  }
   .card .back .big_num {
     font-size: 4rem;
   }
@@ -1273,7 +1227,7 @@ footer {
   .con04 .btn_wrap {
     margin-top: 30px;
   }
-  .con04 button {
+  .con04 .main-donation {
     width: 120px;
     height: 120px;
   }
@@ -1287,10 +1241,33 @@ footer {
   .con05 .txt_box h4 {
     font-size: 1.6rem;
   }
-  .con05 .txt_box button {
-    width: 150px;
+  .con05 .txt_box .banner-btn {
+    width: 100px;
   }
-  .con05 .txt_box button a {
-    font-size: 0.9rem;
+}
+
+@media (hover: hover) {
+  header .user li:hover,
+  .more:hover,
+  .btn_more:hover,
+  .con03 .banner-btn:hover,
+  .con05 .banner-btn:hover {
+    transform: scale(1.03);
+    filter: brightness(1.1);
+  }
+  .con01 ul li:hover .donation {
+    transform: scale(1.03);
+  }
+
+  .con04 .card:hover {
+    transform: rotateY(180deg);
+  }
+  .con04 .main-donation:hover {
+    animation-play-state: paused; /* 호버하면 두근거림 멈춤 (선택사항) */
+  }
+  .footer_inner .sns li:hover {
+    background-color: var(--point-color);
+    color: #fff;
+    transform: translateY(-5px);
   }
 }
